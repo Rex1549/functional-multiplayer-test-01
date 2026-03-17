@@ -1,4 +1,4 @@
-extends Node2D
+extends Node
 
 const SPAWN_RANDOM := 5.0
 var PlayerSpawner:MultiplayerSpawner

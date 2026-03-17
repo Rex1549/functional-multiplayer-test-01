@@ -13,6 +13,9 @@ var is_joining:bool = false
 # Player variables
 var player_name:String = "Player"
 
+# Game Scene
+@export var game_level_scene:String = "res://level.tscn"
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	# Start paused.
@@ -145,7 +148,7 @@ func start_game():
 	# Only change level on the server.
 	# Clients will instantiate the level via the spawner.
 	if multiplayer.is_server() or is_multiplayer == false:
-		change_level.call_deferred(load("res://level.tscn"))
+		change_level.call_deferred(load(self.game_level_scene))
 
 
 func change_level(scene: PackedScene):

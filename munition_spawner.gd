@@ -2,20 +2,19 @@ extends MultiplayerSpawner
 
 # Constants
 const SPAWN_RANDOM := 50.0
-const bullet_scene:String = "res://bullet.tscn"
-var spawn_node:Node2D
+@export var bullet_scene:PackedScene = preload("res://bullet.tscn")
+var spawn_node:Node
 
 
 func _ready() -> void:
-	var path = self.spawn_path
-	spawn_node = get_node(path)
+	spawn_node = get_node(self.spawn_path)
 
 
 func add_bullet(position:Vector2, direction:Vector2, rotation:float):
 	if not multiplayer.is_server():
 		return
 	
-	var bullet : Area2D = preload(bullet_scene).instantiate()
+	var bullet : Area2D = bullet_scene.instantiate()
 
 	# Spawn bullet with impulse.
 	bullet.init(position, direction, rotation)

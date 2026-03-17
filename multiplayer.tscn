@@ -7,6 +7,7 @@
 [node name="Multiplayer" type="Node" unique_id=743440370]
 process_mode = 3
 script = ExtResource("1_o4y1c")
+game_level_scene = "uid://b76nvulpb322n"
 
 [node name="UI" type="Control" parent="." unique_id=167570561]
 unique_name_in_owner = true

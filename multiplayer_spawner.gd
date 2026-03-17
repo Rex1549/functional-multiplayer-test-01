@@ -2,20 +2,19 @@ extends MultiplayerSpawner
 
 # Constants
 const SPAWN_RANDOM := 50.0
-const character_scene:String = "res://player.tscn"
-var spawn_node:Node2D
+@export var character_scene:PackedScene = preload("res://player.tscn")
+var spawn_node:Node
 var munition_spawner:MultiplayerSpawner
 
 
 func _ready() -> void:
-	var path = self.spawn_path
-	spawn_node = get_node(path)
+	spawn_node = get_node(self.spawn_path)
 	munition_spawner = $"../MunitionSpawner"
 
 
 func add_player(id: int):
 	print("Peer ", id, " connected.")
-	var character = preload(character_scene).instantiate()
+	var character = character_scene.instantiate()
 	# Set player id.
 	character.player = id
 	# Randomize character position.

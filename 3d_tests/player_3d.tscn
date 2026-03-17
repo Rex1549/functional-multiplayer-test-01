@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://03wnmah2islk"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ye1qi"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_300sk"]
+radius = 0.4
+height = 1.8
+
+[node name="Player3D" type="CharacterBody3D" unique_id=1489862099]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=748428806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_ye1qi")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=906409469]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_300sk")

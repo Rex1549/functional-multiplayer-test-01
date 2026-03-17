@@ -7,9 +7,9 @@ Ship contains a number of Room Slots and Dedicated Slots
 - Ship and Rooms can have integrated or core weapon systems (centreline railgun, PDS, VLS, etc...)
 
 class Ship:
-    dedicated_room : List[Room]
-    room_slot : List[Room]
-    doors : List[Door] (to track atmosphere spread ship-wide)
+	dedicated_room : List[Room]
+	room_slot : List[Room]
+	doors : List[Door] (to track atmosphere spread ship-wide)
 
 Ships are stored as a Resource (w/ Scene)
 - Rooms are identified by their Resource

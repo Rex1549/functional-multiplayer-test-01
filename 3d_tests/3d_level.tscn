@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://b76nvulpb322n"]
+
+[ext_resource type="Script" uid="uid://dobgpj41nq1ir" path="res://level.gd" id="1_v0kom"]
+[ext_resource type="Script" uid="uid://ddegdueujrvgn" path="res://multiplayer_spawner.gd" id="2_qv47r"]
+[ext_resource type="Script" uid="uid://cj2rgs7uejo7n" path="res://munition_spawner.gd" id="3_kf8lq"]
+[ext_resource type="PackedScene" uid="uid://bmp5ppyphpgsq" path="res://3d_tests/test ship.glb" id="4_kf8lq"]
+
+[node name="3DLevel" type="Node3D" unique_id=1721919173]
+script = ExtResource("1_v0kom")
+
+[node name="test ship" parent="." unique_id=357548039 instance=ExtResource("4_kf8lq")]
+
+[node name="Players" type="Node3D" parent="." unique_id=1671941151]
+
+[node name="Munitions" type="Node3D" parent="." unique_id=1102451959]
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=419819038]
+spawn_path = NodePath("../Players")
+spawn_limit = 32
+script = ExtResource("2_qv47r")
+
+[node name="MunitionsSpawner" type="MultiplayerSpawner" parent="." unique_id=829828335]
+spawn_path = NodePath("../Munitions")
+script = ExtResource("3_kf8lq")

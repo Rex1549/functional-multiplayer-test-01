@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dxuoslmhbvq20"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_nx632"]
+radius = 0.1
+
+[sub_resource type="PrismMesh" id="PrismMesh_ikeq3"]
+size = Vector3(0.1, 0.3, 0.1)
+
+[node name="Bullet3D" type="Area3D" unique_id=522235923]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1669069280]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+shape = SubResource("SphereShape3D_nx632")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1441781688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("PrismMesh_ikeq3")
